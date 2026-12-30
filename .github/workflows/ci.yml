@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: release
+            flags: ""
+          - name: address-undefined
+            flags: "-DCMAKE_BUILD_TYPE=Debug -DRSV_SANITIZE=address,undefined"
+          - name: thread
+            flags: "-DCMAKE_BUILD_TYPE=RelWithDebInfo -DRSV_SANITIZE=thread"
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build libgtest-dev
+      # ThreadSanitizer cannot map its memory with the default amount of address randomisation.
+      - run: sudo sysctl vm.mmap_rnd_bits=28
+      - run: cmake -S . -B build -G Ninja -DRSV_WERROR=ON ${{ matrix.flags }}
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure
