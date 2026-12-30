@@ -92,6 +92,8 @@ CI runs them in three builds: release, address + undefined behaviour sanitizers,
 
 ## Background
 
-The original project was developed in 2021 by Alessandro Bianco and Diego Bruno for a university course on
-real-time systems, as a kernel module in C for RTAI. In 2026 it was redesigned in C++20 for standard Linux.
-[docs/DESIGN.md](docs/DESIGN.md) compares the two versions.
+The starting point is a 2021 exercise of a university course on real-time systems, solved by Alessandro
+Bianco and Diego Bruno as a kernel module in C for RTAI. In 2026 it was redesigned in C++20 for standard
+Linux.
+The original module is kept in [original/voter.c](original/voter.c) for reference: it does not build on its
+own, because its header is lost. [docs/DESIGN.md](docs/DESIGN.md) compares the two versions.
